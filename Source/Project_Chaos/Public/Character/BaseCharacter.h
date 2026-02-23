@@ -14,6 +14,8 @@
 class UInputAction;
 class UInputMappingContext;
 
+class UAttributeComponent;
+
 
 UCLASS()
 class PROJECT_CHAOS_API ABaseCharacter : public ACharacter
@@ -57,6 +59,9 @@ protected:
 	class USpringArmComponent* SpringArm;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
 	class UCameraComponent* Camera;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Components")
+	UAttributeComponent* AttributeComponent;
 
 public:
 	
