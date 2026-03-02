@@ -12,6 +12,8 @@ class USpellBase;
 
 
 
+
+
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class PROJECT_CHAOS_API USpellComponent : public UActorComponent
 {

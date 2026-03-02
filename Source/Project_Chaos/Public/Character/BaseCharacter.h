@@ -25,6 +25,7 @@ enum class PlayerMode : uint8
 	Combat
 };
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnSpellChanged, int, SpellIndex, USpellBase*, NewSpell);
 
 UCLASS()
 class PROJECT_CHAOS_API ABaseCharacter : public ACharacter
@@ -69,6 +70,12 @@ public:
 	//cast spell action
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	UInputAction* CastSpellAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* SwitchSpellAction;
+
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FOnSpellChanged OnSpellChanged;
 
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
@@ -117,6 +124,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player")
 	PlayerMode CurrentPlayerMode = PlayerMode::Exploration;
 
+	int CurrentSpellIndex = 0;
+	int MaxSpellIndex = 0;
+
 public:
 	
 	//movement code
@@ -127,6 +137,8 @@ public:
 	void OnEnterCombatMode(const FInputActionValue& Value);
 	void OnExitCombatMode(const FInputActionValue& Value);
 	void OnCastSpell(const FInputActionValue& Value);
+
+	void OnSwitchSpell(const FInputActionValue& Value);
 
 
 };

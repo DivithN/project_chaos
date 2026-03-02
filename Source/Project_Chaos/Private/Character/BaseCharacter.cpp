@@ -63,6 +63,12 @@ void ABaseCharacter::BeginPlay()
 			Subsystem->AddMappingContext(DefaultMappingContext, 0);
 		}
 	}
+
+	if(SpellComponent)
+	{
+		MaxSpellIndex = SpellComponent->EquippedSpells.Num();
+		UE_LOG(LogTemp, Warning, TEXT("Max Spell Index: %d"), MaxSpellIndex);
+	}
 	
 }
 
@@ -95,6 +101,9 @@ void ABaseCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 		//cast spell
 		EnhancedInputComponent->BindAction(CastSpellAction, ETriggerEvent::Started, this, &ABaseCharacter::OnCastSpell);
+
+		//switch spell
+		EnhancedInputComponent->BindAction(SwitchSpellAction, ETriggerEvent::Started, this, &ABaseCharacter::OnSwitchSpell);
 
 	}
 
@@ -163,6 +172,17 @@ void ABaseCharacter::OnCastSpell(const FInputActionValue& Value)
 	}
 
 	CastCurrentSpell(0);
+}
+
+void ABaseCharacter::OnSwitchSpell(const FInputActionValue& Value)
+{
+	if(CurrentPlayerMode != PlayerMode::Combat)
+	{
+		return;
+	}
+	CurrentSpellIndex = (CurrentSpellIndex + 1) % MaxSpellIndex;
+	UE_LOG(LogTemp, Warning, TEXT("Current Spell Index: %d"), CurrentSpellIndex);
+	OnSpellChanged.Broadcast(CurrentSpellIndex, SpellComponent->GetEquippedSpell(CurrentSpellIndex));
 }
 
 

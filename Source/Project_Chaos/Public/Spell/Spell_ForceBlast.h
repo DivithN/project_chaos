@@ -18,14 +18,6 @@ class PROJECT_CHAOS_API USpell_ForceBlast : public USpellBase
 	
 public:
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ForceBlast")
-	float BlastRadius = 500.0f;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ForceBlast")
-	float ImpulseStrength = 2000.0f;
-
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ForceBlast")
-	bool bVelChange = true;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ForceBlast")
 	TSubclassOf<AActor> ForceBlastEffectActorClass;
