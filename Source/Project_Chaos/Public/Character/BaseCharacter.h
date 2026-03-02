@@ -124,7 +124,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player")
 	PlayerMode CurrentPlayerMode = PlayerMode::Exploration;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Player")
 	int CurrentSpellIndex = 0;
+
 	int MaxSpellIndex = 0;
 
 public:
