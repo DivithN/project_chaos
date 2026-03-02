@@ -70,11 +70,11 @@ FSpellTargetData USpellBase::MakeTargetData(AActor* Caster) const
 
 	if(TargetingMode == ESpellTargetingMode::LineTrace)
 	{
-		TargetData.bHasHit = World->LineTraceSingleByChannel(HitResult, StartLocation, EndLocation, ECC_Visibility, Params);
+		TargetData.bHasHit = World->LineTraceSingleByChannel(HitResult, StartLocation, EndLocation, TraceChannel, Params);
 	}
 	else if(TargetingMode == ESpellTargetingMode::SphereTrace)
 	{
-		TargetData.bHasHit = World->SweepSingleByChannel(HitResult, StartLocation, EndLocation, FQuat::Identity, ECC_Visibility, FCollisionShape::MakeSphere(SphereRadius), Params);
+		TargetData.bHasHit = World->SweepSingleByChannel(HitResult, StartLocation, EndLocation, FQuat::Identity, TraceChannel, FCollisionShape::MakeSphere(SphereRadius), Params);
 	}
 
 	if(TargetData.bHasHit)

@@ -64,6 +64,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Targeting")
 	bool bDrawDebug = true;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Trace")
+	TEnumAsByte<ECollisionChannel> TraceChannel = ECC_Visibility;
+
 public:
 		
 	UFUNCTION(BlueprintCallable, Category = "Spell")
