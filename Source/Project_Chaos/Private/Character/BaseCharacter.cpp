@@ -15,6 +15,7 @@
 #include "InputActionValue.h"
 
 #include "Character/AttributeComponent.h"
+#include "Spell/SpellComponent.h"
 
 // Sets default values
 ABaseCharacter::ABaseCharacter()
@@ -41,6 +42,9 @@ ABaseCharacter::ABaseCharacter()
 
 	//attribute component
 	AttributeComponent = CreateDefaultSubobject<UAttributeComponent>(TEXT("AttributeComponent"));
+
+	//spell component
+	SpellComponent = CreateDefaultSubobject<USpellComponent>(TEXT("SpellComponent"));
 
 }
 
@@ -84,6 +88,14 @@ void ABaseCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompo
 
 		//jump
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Started, this, &ABaseCharacter::OnJump);
+
+		//combat mode
+		EnhancedInputComponent->BindAction(EnterCombatModeAction, ETriggerEvent::Started, this, &ABaseCharacter::OnEnterCombatMode);
+		EnhancedInputComponent->BindAction(EnterCombatModeAction, ETriggerEvent::Completed, this, &ABaseCharacter::OnExitCombatMode);
+
+		//cast spell
+		EnhancedInputComponent->BindAction(CastSpellAction, ETriggerEvent::Started, this, &ABaseCharacter::OnCastSpell);
+
 	}
 
 }
@@ -123,6 +135,34 @@ void ABaseCharacter::OnLook(const FInputActionValue& Value)
 void ABaseCharacter::OnJump(const FInputActionValue& Value)
 {
 	Jump();
+}
+
+void ABaseCharacter::OnEnterCombatMode(const FInputActionValue& Value)
+{
+	CurrentPlayerMode = PlayerMode::Combat;
+	OnPlayerModeChanged(CurrentPlayerMode);
+	GetCharacterMovement()->bOrientRotationToMovement = false;
+	GetCharacterMovement()->bUseControllerDesiredRotation = true;
+	GetCharacterMovement()->MaxWalkSpeed = combatMovementSpeed;
+}
+
+void ABaseCharacter::OnExitCombatMode(const FInputActionValue& Value)
+{
+	CurrentPlayerMode = PlayerMode::Exploration;
+	OnPlayerModeChanged(CurrentPlayerMode);
+	GetCharacterMovement()->bOrientRotationToMovement = true;
+	GetCharacterMovement()->bUseControllerDesiredRotation = false;
+	GetCharacterMovement()->MaxWalkSpeed = explorationMovementSpeed;
+}
+
+void ABaseCharacter::OnCastSpell(const FInputActionValue& Value)
+{
+	if(CurrentPlayerMode != PlayerMode::Combat)
+	{
+		return;
+	}
+
+	CastCurrentSpell(0);
 }
 
 

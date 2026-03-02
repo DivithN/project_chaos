@@ -16,6 +16,15 @@ class UInputMappingContext;
 
 class UAttributeComponent;
 
+class USpellComponent;
+
+UENUM(BlueprintType)
+enum class PlayerMode : uint8
+{
+	Exploration,
+	Combat
+};
+
 
 UCLASS()
 class PROJECT_CHAOS_API ABaseCharacter : public ACharacter
@@ -53,15 +62,60 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
 	UInputAction* JumpAction;
 
+	//combat mode enter action
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* EnterCombatModeAction;
+
+	//cast spell action
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* CastSpellAction;
+
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
+	class UCameraComponent* Camera;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SpringArm")
+	float ExplorationSpringArmLength = 300.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SpringArm")
+	float CombatSpringArmLength = 150.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SpringArm")
+	float SpringArmTransitionSpeed = 5.0f;
+
+	//not using yet
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SpringArm")
+	FVector ExplorationSpringArmSocketOffset = FVector(0.f, 50.f, 50.f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "SpringArm")
+	FVector CombatSpringArmSocketOffset = FVector(0.f, 30.f, 30.f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Character")
+	float explorationMovementSpeed = 600.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Character")
+	float combatMovementSpeed = 300.0f;
+
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "Camera")
+	void OnPlayerModeChanged(PlayerMode NewPlayerMode);
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "Player")
+	void CastCurrentSpell(int SpellIndex);
+
 protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
 	class USpringArmComponent* SpringArm;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
-	class UCameraComponent* Camera;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Components")
 	UAttributeComponent* AttributeComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Components")
+	USpellComponent* SpellComponent;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player")
+	PlayerMode CurrentPlayerMode = PlayerMode::Exploration;
 
 public:
 	
@@ -69,6 +123,10 @@ public:
 	void OnMove(const FInputActionValue& Value);
 	void OnLook(const FInputActionValue& Value);
 	void OnJump(const FInputActionValue& Value);
+
+	void OnEnterCombatMode(const FInputActionValue& Value);
+	void OnExitCombatMode(const FInputActionValue& Value);
+	void OnCastSpell(const FInputActionValue& Value);
 
 
 };
